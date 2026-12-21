@@ -1,2 +1,6 @@
 /* Column flex on phones squashes the hero button; keep a full touch target. */
 #main section a[class*="min-w-[200px]"] { min-height: 3rem; flex-shrink: 0; }
+
+/* Tinted badges are see-through; over food photos they need a solid base. */
+#main article > a [class*="bg-destructive/"],
+#main article > a [class*="bg-emerald-"] { background-color: #fff; }
