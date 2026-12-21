@@ -33,7 +33,7 @@ function staticRoutes(): Plugin {
 
 export default defineConfig({
   root: here,
-  publicDir: false,
+  publicDir: path.join(here, 'public'),
   plugins: [react(), staticRoutes()],
   resolve: {
     alias: [
