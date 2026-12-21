@@ -1,6 +1,6 @@
-/* Column flex on phones squashes the hero button; keep a full touch target. */
-#main section a[class*="min-w-[200px]"] { min-height: 3rem; flex-shrink: 0; }
-
-/* Tinted badges are see-through; over food photos they need a solid base. */
-#main article > a [class*="bg-destructive/"],
-#main article > a [class*="bg-emerald-"] { background-color: #fff; }
+body { margin: 0; }
+.demo-bar { position: sticky; bottom: 0; z-index: 10; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom)); background: #ea7a2c; color: #0b2a1f; font: 700 1.0625rem/1.3 'Mada', sans-serif; }
+.demo-bar p { flex: 1; margin: 0; }
+.demo-bar a { display: grid; place-items: center; min-height: 2.75rem; padding-inline: 1.1rem; background: #0b2a1f; color: #fff; text-decoration: none; }
+.demo-bar button { width: 2.5rem; height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.demo-bar :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }

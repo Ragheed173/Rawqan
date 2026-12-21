@@ -2,9 +2,7 @@ import { copyFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import autoprefixer from 'autoprefixer';
 import react from '@vitejs/plugin-react';
-import tailwindcss from 'tailwindcss';
 import { defineConfig, type Plugin } from 'vite';
-import base from '../tailwind.config';
 import { categories } from './data';
 
 /**
@@ -39,18 +37,9 @@ export default defineConfig({
     alias: [
       { find: '@/services/menu.service', replacement: path.join(here, 'menu.service.ts') },
       { find: '@/services/settings.service', replacement: path.join(here, 'settings.service.ts') },
-      { find: '@/components/shared/Seo', replacement: path.join(here, 'Seo.tsx') },
-      { find: '@/lib/utils', replacement: path.join(here, 'utils.ts') },
       { find: '@', replacement: src },
     ],
   },
-  css: {
-    postcss: {
-      plugins: [
-        tailwindcss({ ...base, content: [`${src}/**/*.{ts,tsx}`, `${here}/*.{ts,tsx,html}`] }),
-        autoprefixer(),
-      ],
-    },
-  },
+  css: { postcss: { plugins: [autoprefixer()] } },
   build: { target: 'es2020', outDir, emptyOutDir: true },
 });
