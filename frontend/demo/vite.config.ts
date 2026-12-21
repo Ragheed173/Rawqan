@@ -29,10 +29,28 @@ function staticRoutes(): Plugin {
   };
 }
 
+/** Fetch the sign and menu fonts with the page, so the fallback never flashes. */
+function preloadFonts(): Plugin {
+  return {
+    name: 'preload-fonts',
+    transformIndexHtml: {
+      order: 'post',
+      handler: (_html, ctx) =>
+        Object.keys(ctx.bundle ?? {})
+          .filter((f) => /(rakkas-arabic-400|mada-arabic-(400|700)).*\.woff2$/.test(f))
+          .map((f) => ({
+            tag: 'link',
+            attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `/${f}`, crossorigin: '' },
+            injectTo: 'head-prepend' as const,
+          })),
+    },
+  };
+}
+
 export default defineConfig({
   root: here,
   publicDir: path.join(here, 'public'),
-  plugins: [react(), staticRoutes()],
+  plugins: [react(), preloadFonts(), staticRoutes()],
   resolve: {
     alias: [
       { find: '@/services/menu.service', replacement: path.join(here, 'menu.service.ts') },
