@@ -48,3 +48,4 @@ frontend/playwright-report/
 pos_offline_private.pem
 pos_offline_public.pem
 *.pem
+frontend/demo-dist/

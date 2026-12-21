@@ -1,0 +1,2 @@
+/* Column flex on phones squashes the hero button; keep a full touch target. */
+#main section a[class*="min-w-[200px]"] { min-height: 3rem; flex-shrink: 0; }
