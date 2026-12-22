@@ -6,7 +6,7 @@ import { telHref, whatsappHref } from '@/lib/contact';
 import { ItemSheet } from './ItemSheet';
 import { Price } from './Price';
 import { hideBroken } from './hideBroken';
-import { Tiles } from './Tiles';
+import { Canopy } from './Canopy';
 import './storefront.css';
 
 const DAYS: Record<Weekday, string> = {
@@ -140,9 +140,17 @@ export function Storefront() {
   return (
     <div className="sf" dir="rtl" style={skin(settings)}>
       <header className="sf-head">
-        <Tiles className="sf-tiles" />
+        <Canopy />
         <div className="sf-sign">
-          {settings?.logoUrl ? <img src={settings.logoUrl} alt={settings.name} /> : <h1>{settings?.name}</h1>}
+          {settings?.logoUrl ? (
+            <h1 className="sf-logo">
+              {/* If the logo cannot load, the name takes its place. */}
+              <span>{settings.name}</span>
+              <img src={settings.logoUrl} alt="" width={300} height={300} onError={hideBroken} />
+            </h1>
+          ) : (
+            <h1>{settings?.name}</h1>
+          )}
           <p>
             <span>{openLine(settings)}</span>
             {settings?.addressLine && <span>{settings.addressLine}</span>}
