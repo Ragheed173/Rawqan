@@ -7,6 +7,7 @@ interface SeoProps {
   path?: string;
   type?: string;
   jsonLd?: Record<string, unknown>;
+  siteName?: string;
 }
 
 const SITE_NAME = 'روقان | Rawaqan';
@@ -16,8 +17,8 @@ const DEFAULT_DESC = 'روقان — تجربة طعام فاخرة. تصفّح 
  * Centralized SEO/meta head (Task 13). Uses React 19 native document metadata:
  * <title>/<meta>/<link> rendered here are automatically hoisted into <head>.
  */
-export function Seo({ title, description = DEFAULT_DESC, image, path = '', type = 'website', jsonLd }: SeoProps) {
-  const fullTitle = title ? `${title} · ${SITE_NAME}` : SITE_NAME;
+export function Seo({ title, description = DEFAULT_DESC, image, path = '', type = 'website', jsonLd, siteName = SITE_NAME }: SeoProps) {
+  const fullTitle = title ? `${title} · ${siteName}` : siteName;
   const url = `${config.siteUrl}${path}`;
 
   return (
@@ -27,7 +28,7 @@ export function Seo({ title, description = DEFAULT_DESC, image, path = '', type 
       <link rel="canonical" href={url} />
 
       <meta property="og:type" content={type} />
-      <meta property="og:site_name" content={SITE_NAME} />
+      <meta property="og:site_name" content={siteName} />
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />

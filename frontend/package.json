@@ -15,7 +15,9 @@
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans-arabic": "^5.2.9",
+    "@fontsource/mada": "^5.3.1",
     "@fontsource/poppins": "^5.2.7",
+    "@fontsource/rakkas": "^5.3.1",
     "@hookform/resolvers": "^3.10.0",
     "@radix-ui/react-dialog": "^1.1.4",
     "@radix-ui/react-dropdown-menu": "^2.1.4",

@@ -16,8 +16,7 @@ const ProtectedRoute = lazy(() =>
 
 // Route-level code splitting (Task 12: performance)
 const LandingPage = lazy(() => import("@/pages/LandingPage"));
-const MenuPage = lazy(() => import("@/pages/MenuPage"));
-const DishDetailPage = lazy(() => import("@/pages/DishDetailPage"));
+const StorefrontPage = lazy(() => import("@/pages/StorefrontPage"));
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
 
 // Admin (separate bundle)
@@ -111,8 +110,12 @@ export function App() {
         <Routes>
           <Route element={<SiteLayout />}>
             <Route index element={<LandingPage />} />
-            <Route path="menu" element={<MenuPage />} />
-            <Route path="menu/:slug" element={<DishDetailPage />} />
+          </Route>
+
+          {/* The menu has its own full-page design, without the site navbar. */}
+          <Route element={<StorefrontPage />}>
+            <Route path="menu" element={null} />
+            <Route path="menu/:slug" element={null} />
           </Route>
 
           {/* Admin */}
