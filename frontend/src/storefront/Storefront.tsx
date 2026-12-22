@@ -20,7 +20,7 @@ const fold = (s: string) =>
   s.toLowerCase().replace(/[\u064B-\u0652]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
 
 function openLine(s?: RestaurantSettings) {
-  if (!s) return '';
+  if (!s || s.isOpen === undefined) return '';
   if (!s.isOpen) return 'مسكّر هلأ';
   const today = s.openingHours.find((h) => h.weekday === WEEK[new Date().getDay()]);
   return today && !today.isClosed && today.closesAt ? `فاتحين لحد ${today.closesAt}` : 'فاتحين هلأ';
@@ -175,10 +175,10 @@ export function Storefront() {
 
         {missing && <p className="sf-missing" role="status">هالصنف مش متوفر هلأ. هاي باقي المنيو.</p>}
         {isLoading && <p className="sf-empty">لحظة، المنيو بيفتح.</p>}
-        {isError && (
+        {isError && !categories && (
           <p className="sf-empty">المنيو ما فتح. تأكد من الإنترنت <button type="button" onClick={() => refetch()}>وجرّب كمان مرة</button></p>
         )}
-        {!isLoading && !isError && !sections.length && (
+        {!isLoading && (!isError || categories) && !sections.length && (
           <p className="sf-empty">
             {filtering ? <>ما في صنف بهالاسم. <button type="button" onClick={() => { setTerm(''); setVeg(false); }}>اعرض كل المنيو</button></> : 'لسا ما في أصناف بالمنيو.'}
           </p>

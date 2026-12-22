@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { QueryProvider, queryClient } from '@/providers/QueryProvider';
 import { queryKeys } from '@/hooks/useMenu';
+import { keepTrying, seedMenu } from '@/lib/menuSnapshot';
 import { settingsService } from '@/services/settings.service';
 import { menuService } from '@/services/menu.service';
 import { ThemeProvider } from '@/providers/ThemeProvider';
@@ -61,7 +62,8 @@ function DeferredToaster() {
 
 // Warm the critical queries in parallel with the lazy route chunk (LCP):
 // without this, the API fetch only starts after the page chunk finishes loading.
-if (!window.location.pathname.startsWith('/admin') && !window.location.pathname.startsWith('/pos')) {
+function warmQueries() {
+  if (window.location.pathname.startsWith('/admin') || window.location.pathname.startsWith('/pos')) return;
   void queryClient.prefetchQuery({
     queryKey: queryKeys.settings,
     queryFn: settingsService.get,
@@ -76,7 +78,11 @@ if (!window.location.pathname.startsWith('/admin') && !window.location.pathname.
   }
 }
 
-createRoot(document.getElementById('root')!).render(
+const isMenu = window.location.pathname === '/' || window.location.pathname.startsWith('/menu');
+if (isMenu) keepTrying(queryClient);
+
+function render() {
+  createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
       <ThemeProvider>
@@ -90,3 +96,10 @@ createRoot(document.getElementById('root')!).render(
     </ErrorBoundary>
   </StrictMode>,
 );
+}
+
+// The saved menu goes in first, so the page opens with it.
+void (isMenu ? seedMenu(queryClient) : Promise.resolve()).finally(() => {
+  warmQueries();
+  render();
+});
