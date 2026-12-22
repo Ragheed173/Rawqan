@@ -67,7 +67,7 @@ if (!window.location.pathname.startsWith('/admin') && !window.location.pathname.
     queryFn: settingsService.get,
     staleTime: 5 * 60 * 1000,
   });
-  if (window.location.pathname.startsWith('/menu')) {
+  if (window.location.pathname === '/' || window.location.pathname.startsWith('/menu')) {
     void queryClient.prefetchQuery({
       queryKey: queryKeys.categories,
       queryFn: menuService.getCategories,

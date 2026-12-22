@@ -1,5 +1,5 @@
 import { Suspense, lazy } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { SiteLayout } from "@/layouts/SiteLayout";
 import { ScrollToTop } from "@/components/shared/ScrollToTop";
 import { PageLoader } from "@/components/shared/PageLoader";
@@ -15,7 +15,6 @@ const ProtectedRoute = lazy(() =>
 );
 
 // Route-level code splitting (Task 12: performance)
-const LandingPage = lazy(() => import("@/pages/LandingPage"));
 const StorefrontPage = lazy(() => import("@/pages/StorefrontPage"));
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
 
@@ -102,15 +101,19 @@ const AdminPosReservations = lazy(() =>
 );
 const PosDiagnostics = lazy(() => import("@/pos/pages/DiagnosticsPage"));
 
+/** The site is the menu. Printed QR codes point at "/", so keep ?src and ?table. */
+function HomeRedirect() {
+  const { search } = useLocation();
+  return <Navigate to={{ pathname: "/menu", search }} replace />;
+}
+
 export function App() {
   return (
     <>
       <ScrollToTop />
       <Suspense fallback={<PageLoader />}>
         <Routes>
-          <Route element={<SiteLayout />}>
-            <Route index element={<LandingPage />} />
-          </Route>
+          <Route index element={<HomeRedirect />} />
 
           {/* The menu has its own full-page design, without the site navbar. */}
           <Route element={<StorefrontPage />}>
